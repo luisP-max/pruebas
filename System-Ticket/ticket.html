@@ -3,36 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tickets - Sistema de Gestión</title>
+    <title>Ticket - Sistema de Gestión</title>
     <link rel="stylesheet" href="/System-Ticket/src/css/style.css">
     <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+    <script type="module" src="/System-Ticket/src/js/main.js"></script>
 </head>
-<body>
-    
-    <!-- Navbar -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <h1 class="nav-title">Sistema de Tickets</h1>
-            <div class="nav-menu">
-                <span id="user-info" class="user-info"></span>
-                <button onclick="logout()" class="btn btn-danger">Cerrar Sesión</button>
-            </div>
-        </div>
-    </nav>
-
-    <div class="main-container">
-        <div class="page-header">
-            <h2 id="page-title">Mis Tickets</h2>
-            <button onclick="goToCreateTicket()" class="btn btn-primary">
-                + Nuevo Ticket
-            </button>
-        </div>
-
-        <div id="ticketsContainer" class="tickets-container">
-            <!-- Se llena con JavaScript -->
-        </div>
-    </div>
-
-    <script type="module" src="src/js/tickets/ticketsView.js"></script>
+<body class="login-body">
+    <div id="app"></div>
 </body>
 </html>

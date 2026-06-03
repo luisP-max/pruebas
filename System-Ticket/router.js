@@ -1,34 +1,26 @@
-/**
- * Router SPA
- */
-import errorHandler from './utils/errorhandler.js';
+// src/js/router.js
+import { renderLogin } from './login.js';
+import { renderRegister } from './register.js';
+import { renderDashboard } from './dashboard.js';
 
-/**
- * Router principal
- */
-export async function router() {
-  try {
-    //Borra el contenido anterior y pone el spinner mientras se procesa la ruta.
-    errorHandler.showLoading('content');
-    // Obtiene ruta real
-    const path = window.location.pathname;
-    // Busca render
-    const render = router[path];
-    if (render) {
-      await render();
-      setActiveLink();
-    } else {
-      document.getElementById('content').innerHTML = `
-            <section>
-                <h2>404 - Page not Found</h2>
-            </section>
+export function router() {
+    const currentPath = window.location.pathname;
+
+    if (currentPath === '/' || currentPath === '/index.html') {
+        renderLogin();
+    } 
+    else if (currentPath === '/register.html') {
+        renderRegister();
+    } 
+    else if (currentPath === '/ticket.html') {
+        renderDashboard();
+    } 
+    else {
+        document.getElementById('app').innerHTML = `
+            <div class="error-message">
+                <h2>404 - Página no encontrada</h2>
+                <p>La ruta solicitada no existe.</p>
+            </div>
         `;
     }
-  } catch (error) {
-    errorHandler.log(error, 'Router SPA');
-    errorHandler.renderUI(
-      'content',
-      'There was a problem connecting to the tickets. Please try again.',
-    );
-  }
 }
