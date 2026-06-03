@@ -1,53 +1,32 @@
 // src/js/auth/authService.js
-const AUTH_URL = 'http://localhost:3001';   // Puerto del json-server de autenticación
-
 export const authService = {
-
-    // Login
-    async login(username, password) {
+    login: async (username, password) => {
         try {
-            const response = await axios.get(`${AUTH_URL}/users?username=${username}&password=${password}`);
+            const response = await axios.get('http://localhost:3001/auth-db');
             const users = response.data;
-
-            if (users.length === 0) {
-                throw new Error("Usuario o contraseña incorrectos");
-            }
-
-            const user = users[0];
-            return {
-                id: user.id,
-                username: user.username,
-                role: user.role,
-                nombre: user.nombre || user.username
-            };
+            const user = users.find(u => u.username === username && u.password === password);
+            return user || null;
         } catch (error) {
-            console.error(error);
-            throw new Error("Error en el login");
+            console.error('Error en login:', error);
+            throw new Error('Error de conexión con el servidor de autenticación');
         }
     },
 
-    // Registro de cliente (nuevo usuario)
-    async register(userData) {
+    register: async (userData) => {
         try {
-            const newUser = {
-                ...userData,
-                role: "cliente"
-            };
-            const response = await axios.post(`${AUTH_URL}/users`, newUser);
+            const response = await axios.post('http://localhost:3001/auth-db', userData);
             return response.data;
         } catch (error) {
-            console.error(error);
-            throw new Error("Error al registrar usuario");
+            throw new Error(error.response?.data?.message || 'Error al registrar usuario');
         }
     },
 
-    // Obtener todos los técnicos (para el Admin)
-    async getTechnicians() {
+    getTechnicians: async () => {
         try {
-            const response = await axios.get(`${AUTH_URL}/users?role=tecnico`);
-            return response.data;
+            const response = await axios.get('http://localhost:3001/auth-db');
+            return response.data.filter(u => u.role === 'tech' || u.role === 'tecnico');
         } catch (error) {
-            console.error(error);
+            console.error('Error obteniendo técnicos:', error);
             return [];
         }
     }
