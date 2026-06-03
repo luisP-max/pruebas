@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuevo Ticket</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+</head>
+<body>
+    
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-title">Sistema de Tickets</h1>
+            <div class="nav-menu">
+                <span id="user-info" class="user-info"></span>
+                <button onclick="logout()" class="btn btn-danger">Cerrar Sesión</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <div class="page-header">
+            <h2>Crear Nuevo Ticket</h2>
+            <button onclick="window.location.href='tickets.html'" class="btn btn-secondary">
+                ← Volver
+            </button>
+        </div>
+
+        <form id="ticketForm" class="form-card">
+            <div class="form-group">
+                <label class="form-label">Nombre del Ticket</label>
+                <input type="text" id="nombre" required class="form-input">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Tipo de Caso</label>
+                <select id="tipo" required class="form-input">
+                    <option value="">Seleccione...</option>
+                    <option value="Incidente">Incidente</option>
+                    <option value="Requerimiento">Requerimiento</option>
+                    <option value="Soporte">Soporte</option>
+                    <option value="Consulta">Consulta</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Descripción</label>
+                <textarea id="descripcion" rows="5" required class="form-input"></textarea>
+            </div>
+
+            <!-- Campo Técnico (solo visible para Admin) -->
+            <div id="tecnicoGroup" class="form-group hidden">
+                <label class="form-label">Asignar Técnico</label>
+                <select id="tecnicoId" class="form-input">
+                    <!-- Se llena con JavaScript -->
+                </select>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" onclick="window.location.href='tickets.html'" class="btn btn-secondary">
+                    Cancelar
+                </button>
+                <button type="submit" class="btn btn-primary">
+                    Crear Ticket
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script type="module" src="src/js/tickets/createTicket.js"></script>
+</body>
+</html>

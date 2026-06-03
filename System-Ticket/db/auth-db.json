@@ -1,0 +1,28 @@
+{
+  "auth-db": [
+    {
+      "id": 1,
+      "username": "admin",
+      "password": "123",
+      "role": "admin"
+    },
+    {
+      "id": 2,
+      "username": "luis",
+      "password": "456",
+      "role": "tech"
+    },
+    {
+      "id": 3,
+      "username": "Jhon",
+      "password": "789",
+      "role": "tech"
+    },
+    {
+      "id": 4,
+      "username": "client",
+      "password": "777",
+      "role": "client"
+    }
+  ]
+}
