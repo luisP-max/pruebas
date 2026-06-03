@@ -17,3 +17,13 @@ export function initApp() {
 
 // Iniciar cuando se carga cualquier página
 document.addEventListener('DOMContentLoaded', initApp);
+
+// main.js - Versión corregida para SPA (sin recarga)
+export const appContainer = document.getElementById('app');
+
+// Iniciar el router cuando cargue la página
+window.addEventListener('load', () => {
+    import('./router.js').then(({ router }) => {
+        router();
+    });
+});
